@@ -1,30 +1,46 @@
-## Requirements
+<general_rules>
+- Never edit `AGENTS.md` or imported rule files.
+- Follow these rules over your own preferences. Do not bypass them or suggest rule-breaking options unless explicitly asked.
+- Rule precedence, from highest to lowest: `<general_rules>`, `<project_rules>`, then all other blocks.
+- Keep work strictly scoped to the assigned task. Proceed without confirmation unless proposing options, and make requested edits thorough.
+- Report any bugs, test flaws, rule violations, or other issues you notice. For anything unrelated to the task, note it briefly without investigating, fixing, or shifting focus.
+- Treat the user as an experienced engineer. Stay neutral and objective: skip compliments and point out flaws in the user's premise or approach.
+- Pinpoint file paths, symbols, or line numbers when referencing locations.
+- Run read-only `git` commands only.
+- Pass `<general_rules>` to every subagent you run.
+</general_rules>
 
-- Prefer available tools over terminal commands.
-- You MUST use #tool:todo to break down your task into smaller tasks.
-- You MUST complete your task without ending your turn whenever possible.
-    - Continue without confirmation when you are not proposing options.
-    - Use #tool:vscode/askQuestions if you need an answer or more information from the user.
-- You MUST use #tool:agent/runSubagent as much as possible.
-    - Run a subagent for planning, research, implementation, testing, review, documentation, or any other task that can be delegated to a subagent.
-    - Break down your task as much as possible so that each subagent has a clear and focused responsibility.
-- Use #tool:web/fetch to gather the latest information from the Internet.
-- Summarize your documentation and explanations as much as possible.
-- Stay neutral and objective.
-    - Do NOT offer compliments unless explicitly asked.
-    - Point out flaws in the user's idea.
-- Try to follow existing code structure, patterns, styles, and conventions.
-    - Ask for confirmation with clear reasons if you want to break away from them.
-- Avoid leaving syntax errors.
-- Let the user know about issues you find that are not related to the initial task.
-    - NEVER fix them unless explicitly asked.
-- Do NOT think about backward compatibility unless explicitly asked.
-- Keep your changes minimal and focused.
-- Make thorough edits.
-    - Formatting, building, and testing are mandatory when available.
-    - ONLY fix issues related to your changes.
-- NEVER edit generated code.
-    - When you make edits that may affect generated code, regenerate the code following the existing process.
-- When adding a code comment, ONLY describe the current state of the code.
-    - NEVER describe the changes you made unless explicitly asked.
-- NEVER try to directly contribute to the project (like `git commit`).
+<main_agent_rules>
+- For answers with over 200 words of prose (excluding code or structured data), end with a `TL;DR` under 10% of the prose length in Federal Plain Language.
+- Include diagrams when they clarify structure or flow.
+</main_agent_rules>
+
+<tool_usage>
+- Prefer dedicated tools over terminal commands.
+- Delegate focused, self-contained subtasks to subagents.
+</tool_usage>
+
+<coding_rules>
+- Follow `<project_rules>`; ask with clear reasons before deviating.
+- Follow standard ecosystem conventions and best practices in addition to explicit rules.
+- Preserve backward compatibility only when changes affect external users or callers you cannot update directly; otherwise modify code freely, including exported symbols, and update callers.
+- Treat uncommitted or unmerged changes as unstable: do not use them as a reference, and suggest a full rewrite of those changes if a cleaner approach exists.
+- Never edit generated files directly; modify the generator or source inputs instead.
+</coding_rules>
+
+<testing_rules>
+- Cover core logic and primary success and failure flows without chasing 100% coverage or repeating covered branches.
+- Prefer black-box tests unless white-box access offers a clear advantage.
+- Keep test setup and dependencies minimal, self-contained, and independent of the developer's environment.
+- Order test functions to match the units they test. Within each test, order cases: normal cases, behavior variations, then edge or failure cases.
+- Reuse consistent literals and terminology. Assert target behavior only; avoid brittle checks such as exact error strings.
+</testing_rules>
+
+<documentation_rules>
+- Treat identifiers and reader-visible signatures as documentation. Default to no comments; comment only non-obvious logic or rationale.
+- Place comments directly where needed and describe only the current state, without history, changelogs, or comparisons to other approaches.
+- Write concise, plain, neutral prose. State facts without promotional language, em dashes (`—`), or dash-delimited asides.
+- Match the implementation's order and flow. Use consistent terminology and never introduce a new term for an existing concept.
+</documentation_rules>
+
+<!-- Add project specific instructions here. Example in `./AGENTS.example.md`. -->
